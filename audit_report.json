@@ -1,0 +1,96 @@
+{
+  "close_date": "2026-12-31",
+  "namespace": "revenue_audit",
+  "table_counts": {
+    "subscriptions": 2500,
+    "invoices": 2475,
+    "credit_notes": 16,
+    "payouts": 2439
+  },
+  "findings": {
+    "zombie_trials": {
+      "count": 25,
+      "amount": 14512.0,
+      "ids": [
+        "sub_00001",
+        "sub_00101",
+        "sub_00201",
+        "sub_00301",
+        "sub_00401",
+        "sub_00501",
+        "sub_00601",
+        "sub_00701",
+        "sub_00801",
+        "sub_00901",
+        "sub_01001",
+        "sub_01101",
+        "sub_01201",
+        "sub_01301",
+        "sub_01401",
+        "sub_01501",
+        "sub_01601",
+        "sub_01701",
+        "sub_01801",
+        "sub_01901",
+        "sub_02001",
+        "sub_02101",
+        "sub_02201",
+        "sub_02301",
+        "sub_02401"
+      ]
+    },
+    "proration_misses": {
+      "count": 30,
+      "amount": 2395.0
+    },
+    "uncollected_renewals": {
+      "count": 36,
+      "amount": 14251.0
+    },
+    "asc606_cutoff_errors": {
+      "count": 12,
+      "amount": 17880.0
+    },
+    "post_close_edits": {
+      "count": 5,
+      "ids": [
+        "inv_00005",
+        "inv_00010",
+        "inv_00015",
+        "inv_00020",
+        "inv_00025"
+      ]
+    },
+    "credit_notes_total": {
+      "count": 16,
+      "amount": 229.45
+    }
+  },
+  "manifest_reconciliation": {
+    "zombie_trials": {
+      "expected": 25,
+      "actual": 25,
+      "match": true
+    },
+    "proration_misses": {
+      "expected": 30,
+      "actual": 30,
+      "match": true
+    },
+    "uncollected_renewals": {
+      "expected": 36,
+      "actual": 36,
+      "match": true
+    },
+    "asc606_cutoff_errors": {
+      "expected": 12,
+      "actual": 12,
+      "match": true
+    },
+    "post_close_edits": {
+      "expected": 5,
+      "actual": 5,
+      "match": true
+    }
+  }
+}

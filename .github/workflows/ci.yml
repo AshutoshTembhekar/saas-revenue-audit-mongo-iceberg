@@ -1,0 +1,48 @@
+name: SaaS Revenue Audit CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  audit-pipeline:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Seed MongoDB ledger
+        run: python scripts/seed_mongo_saas.py --subscriptions 2500
+
+      - name: Sync MongoDB to Apache Iceberg
+        run: python iceberg/sync_mongo_to_iceberg.py --tag month_end_close
+
+      - name: Run revenue audit checks
+        run: python audits/run_revenue_checks.py
+
+      - name: Run pytest suite
+        run: pytest -v

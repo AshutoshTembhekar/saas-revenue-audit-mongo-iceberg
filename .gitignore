@@ -1,0 +1,17 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated Iceberg warehouse (rebuilt by the pipeline)
+data/iceberg_warehouse/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Editor and OS files
+.vscode/
+.DS_Store
