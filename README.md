@@ -34,6 +34,15 @@ flowchart LR
     H -->|GitHub Pages from /docs| L["Live scorecard"]
 ```
 
+> [!TIP]
+> **Read the story behind the audit.** Three short documents explain the project for different readers. All figures come from the synthetic ledger.
+>
+> | Document | Best for | What it covers |
+> | :--- | :--- | :--- |
+> | [Case study](CASE_STUDY.md) | Engineers and finance reviewers | Context, challenge, approach and the full `close_2026_12` results table |
+> | [Success story](SUCCESS_STORY.md) | A two-minute read | The $49,038 of planted exposure the audit surfaced, and how to verify it |
+> | [Slide deck](SaaS%20Revenue%20Leakage%20%26%20ASC%20606%20Close-Integrity%20Audit.pptx) | Hiring managers and finance stakeholders | 8 slides: problem, architecture, ledger scope, exposure breakdown, CI |
+
 ---
 
 ## System Architecture
@@ -249,6 +258,10 @@ graph TD
     ROOT --> REQ["requirements.txt"]
     ROOT --> PYT["pyproject.toml"]
     ROOT --> RMD["README.md"]
+    ROOT --> CS["CASE_STUDY.md"]
+    ROOT --> SS["SUCCESS_STORY.md"]
+    ROOT --> DECK["Slide deck (.pptx)<br/>8-slide overview"]
+    ROOT --> GI[".gitignore and .gitattributes"]
 
     ROOT --> DOCS["docs/"]
     DOCS --> IDX["index.html<br/>static audit scorecard"]
@@ -346,7 +359,7 @@ flowchart TD
 flowchart LR
     A["Today"] --> B["Assert planted IDs in pytest"]
     B --> C["Append to Iceberg with MERGE instead of overwrite"]
-    C --> D["Add a dashboard for the audit scorecard"]
+    C --> D["Generate the scorecard from audit_report.json instead of copying figures"]
     D --> E["Point the checks at a real billing export"]
 ```
 
@@ -358,11 +371,6 @@ flowchart LR
 > This project is released under the [MIT License](LICENSE). You are free to use, modify and distribute it, provided the copyright notice is kept. The `Dockerfile` copies the `LICENSE` into the image, so the notice travels with it.
 
 ---
-
-## Documentation & Deck
-- [Case Study (`CASE_STUDY.md`)](CASE_STUDY.md) — Full `close_2026_12` audit breakdown & results table
-- [Success Story (`SUCCESS_STORY.md`)](SUCCESS_STORY.md) — Executive summary of the $49,038 close exposure catch
-- [Slide Deck (`PPTX`)](SaaS%20Revenue%20Leakage%20%26%20ASC%20606%20Close-Integrity%20Audit.pptx) — 8-slide overview for hiring managers & finance stakeholders
 
 ## Author
 
