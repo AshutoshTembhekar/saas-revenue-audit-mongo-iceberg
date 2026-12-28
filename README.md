@@ -359,6 +359,11 @@ flowchart LR
 
 ---
 
+## Documentation & Deck
+- [Case Study (`CASE_STUDY.md`)](CASE_STUDY.md) — Full `close_2026_12` audit breakdown & results table
+- [Success Story (`SUCCESS_STORY.md`)](SUCCESS_STORY.md) — Executive summary of the $49,038 close exposure catch
+- [Slide Deck (`PPTX`)](SaaS%20Revenue%20Leakage%20%26%20ASC%20606%20Close-Integrity%20Audit.pptx) — 8-slide overview for hiring managers & finance stakeholders
+
 ## Author
 
 **Ashutosh Tembhekar**: Data Analytics Portfolio
