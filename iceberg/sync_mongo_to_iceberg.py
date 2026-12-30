@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import pyarrow as pa
-from pymongo import MongoClient
 from pyiceberg.catalog.sql import SqlCatalog
 from pyiceberg.exceptions import NoSuchNamespaceError, NoSuchTableError
 from pyiceberg.io.pyarrow import schema_to_pyarrow
@@ -19,6 +18,7 @@ from pyiceberg.types import (
     NestedField,
     StringType,
 )
+from pymongo import MongoClient
 
 COLLECTIONS = ("subscriptions", "invoices", "credit_notes", "payouts")
 
@@ -84,10 +84,7 @@ def get_catalog(warehouse_dir: Path) -> SqlCatalog:
     db_path = resolved_dir / "catalog.db"
     return SqlCatalog(
         "local",
-        **{
-            "uri": f"sqlite:///{db_path.as_posix()}",
-            "warehouse": resolved_dir.as_posix(),
-        },
+        uri=f"sqlite:///{db_path.as_posix()}", warehouse=resolved_dir.as_posix(),
     )
 
 

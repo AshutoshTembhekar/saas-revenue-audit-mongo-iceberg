@@ -22,10 +22,7 @@ def get_catalog(warehouse_dir: Path) -> SqlCatalog:
     db_path = resolved_dir / "catalog.db"
     return SqlCatalog(
         "local",
-        **{
-            "uri": f"sqlite:///{db_path.as_posix()}",
-            "warehouse": resolved_dir.as_posix(),
-        },
+        uri=f"sqlite:///{db_path.as_posix()}", warehouse=resolved_dir.as_posix(),
     )
 
 
@@ -94,28 +91,28 @@ def run_checks(
 
     findings = {
         "zombie_trials": {
-            "count": int(len(zombie_df)),
+            "count": len(zombie_df),
             "amount": round(zombie_exposure, 2),
             "ids": zombie_df["subscription_id"].tolist(),
         },
         "proration_misses": {
-            "count": int(len(proration_df)),
+            "count": len(proration_df),
             "amount": round(abs(float(proration_df["proration_amount"].fillna(0.0).sum())), 2),
         },
         "uncollected_renewals": {
-            "count": int(len(uncollected_df)),
+            "count": len(uncollected_df),
             "amount": round(float(uncollected_df["total_amount"].fillna(0.0).sum()), 2),
         },
         "asc606_cutoff_errors": {
-            "count": int(len(cutoff_df)),
+            "count": len(cutoff_df),
             "amount": round(float(cutoff_df["total_amount"].fillna(0.0).sum()), 2),
         },
         "post_close_edits": {
-            "count": int(len(post_close_df)),
+            "count": len(post_close_df),
             "ids": post_close_df["invoice_id"].tolist(),
         },
         "credit_notes_total": {
-            "count": int(len(credit_notes)),
+            "count": len(credit_notes),
             "amount": round(cn_total, 2),
         },
     }
@@ -136,10 +133,10 @@ def run_checks(
         "close_date": close_date,
         "namespace": namespace,
         "table_counts": {
-            "subscriptions": int(len(subs)),
-            "invoices": int(len(invoices)),
-            "credit_notes": int(len(credit_notes)),
-            "payouts": int(len(payouts)),
+            "subscriptions": len(subs),
+            "invoices": len(invoices),
+            "credit_notes": len(credit_notes),
+            "payouts": len(payouts),
         },
         "findings": findings,
         "manifest_reconciliation": reconciliation,

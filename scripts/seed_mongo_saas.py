@@ -13,7 +13,6 @@ from typing import Any
 import pandas as pd
 from pymongo import MongoClient
 
-
 PLANS = {
     "starter": {"monthly": 49.0, "annual": 490.0, "seats": 5},
     "pro": {"monthly": 149.0, "annual": 1490.0, "seats": 25},
